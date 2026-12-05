@@ -1,0 +1,15 @@
+# Publish only the files required to serve the presentation.
+*
+!.gitignore
+!.nojekyll
+!index.html
+!assets/
+assets/*
+!assets/style.css
+!assets/runtime.js
+!assets/fonts/
+assets/fonts/*
+!assets/fonts/noto-sans-sc.woff
+!assets/fonts/noto-serif-sc.woff
+!assets/fonts/OFL-notosanssc.txt
+!assets/fonts/OFL-notoserifsc.txt
