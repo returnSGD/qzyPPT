@@ -309,14 +309,14 @@ svg path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linej
   .deck-dialog h2 { font-size: 22px; }
   .notes-content { font-size: 19px; }
 }
-/* Presentation chrome is unnecessary on the audience's fullscreen display. */
-html.deck-ready[data-mode="audience"]:fullscreen body { padding-bottom: 0; }
-html.deck-ready[data-mode="audience"]:fullscreen .deck { width: min(100vw, calc(100svh * 16 / 9)); }
-html.deck-ready[data-mode="audience"]:fullscreen .deck-controls,
-html.deck-ready[data-mode="audience"]:fullscreen .folio { display: none; }
+/* Keep the audience display clean in windowed, F11 and API fullscreen modes. */
+html.deck-ready[data-mode="audience"] body { padding-bottom: 0; }
+html.deck-ready[data-mode="audience"] .deck { width: min(100vw, calc(100svh * 16 / 9)); }
+html.deck-ready[data-mode="audience"] .deck-controls,
+.folio { display: none; }
 @media (max-width: 700px) {
-  html.deck-ready[data-mode="audience"]:fullscreen .deck { width: 100%; }
-  html.deck-ready[data-mode="audience"]:fullscreen .slide { min-height: 100svh; }
+  html.deck-ready[data-mode="audience"] .deck { width: 100%; }
+  html.deck-ready[data-mode="audience"] .slide { min-height: 100svh; }
 }
 @media print {
   @page { size: 13.333in 7.5in; margin: 0; }
