@@ -164,7 +164,7 @@
 
     function help() {
       const list = create('dl', 'shortcut-list');
-      [['← / →、空格', '上一页 / 下一页'], ['Page Up / Page Down', '上一页 / 下一页'],
+      [['鼠标点击左 / 右半屏', '上一页 / 下一页'], ['← / →、空格', '上一页 / 下一页'], ['Page Up / Page Down', '上一页 / 下一页'],
         ['Home / End', '第一页 / 最后一页'], ['F', '进入或退出全屏'], ['O', '页面总览'],
         ['S', '独立演讲者窗口'], ['N', '查看当前页讲稿'], ['Esc', '关闭当前对话框']].forEach(([key, value]) => {
           list.append(create('dt', '', key), create('dd', '', value));
@@ -212,6 +212,15 @@
         f: fullscreen, F: fullscreen, o: overview, O: overview, s: openPresenter, S: openPresenter,
         n: notes, N: notes, '?': help };
       if (keys[event.key]) { event.preventDefault(); keys[event.key](); }
+    });
+    document.addEventListener('click', event => {
+      // Ignore synthetic keyboard clicks and touch clicks following swipe navigation.
+      if (event.button !== 0 || event.detail === 0 || (event.pointerType && event.pointerType !== 'mouse') ||
+          event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || dialog.open || event.defaultPrevented) return;
+      if (!(event.target instanceof Element) ||
+          event.target.closest('a,button,input,textarea,select,summary,[contenteditable],[role="button"],[role="link"],dialog,.deck-controls')) return;
+      if (window.getSelection()?.toString()) return;
+      go(index + (event.clientX < window.innerWidth / 2 ? -1 : 1));
     });
     window.addEventListener('message', event => {
       if (!presenter || event.source !== presenter || !isMessage(event.data)) return;
